@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayoutGuard — Never Miss an Expenditure Responsibility Deadline</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --surface: #1a2230;
+    --surface-2: #232d3d;
+    --text: #e8edf4;
+    --muted: #9aa7b8;
+    --accent: #2dd4a7;
+    --accent-dark: #1fa882;
+    --danger: #ff6b6b;
+    --border: #2b3648;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #16202e;
+      --muted: #5a6776;
+      --accent: #0f9d77;
+      --accent-dark: #0c7f60;
+      --danger: #d63d3d;
+      --border: #dde3ec;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .hero { padding: 64px 0 48px; text-align: center; }
+  .badge {
+    display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+    padding: 6px 14px; border-radius: 99px; margin-bottom: 22px; text-transform: uppercase;
+  }
+  h1 { font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 18px; font-weight: 800; }
+  h1 .hl { color: var(--accent); }
+  .sub { font-size: 1.18rem; color: var(--muted); max-width: 620px; margin: 0 auto 34px; }
+  .cta {
+    display: inline-block; background: var(--accent); color: #06231b; font-weight: 700;
+    padding: 16px 34px; border-radius: 12px; text-decoration: none; font-size: 1.05rem;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .cta.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); margin-left: 12px; }
+  .cta.secondary:hover { background: var(--surface-2); }
+  .cta-note { display: block; margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+
+  section { padding: 52px 0; border-top: 1px solid var(--border); }
+  .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin-bottom: 16px; font-weight: 700; }
+  p.lead { color: var(--muted); font-size: 1.05rem; max-width: 680px; }
+
+  .pain { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; margin-top: 8px; }
+  .pain-row { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .pain-row:last-child { border-bottom: none; }
+  .pain-icon { flex: 0 0 38px; height: 38px; border-radius: 9px; background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; }
+  .pain-row strong { display: block; margin-bottom: 2px; }
+  .pain-row span { color: var(--muted); font-size: 0.96rem; }
+
+  .features { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+  @media (min-width: 640px) { .features { grid-template-columns: 1fr 1fr; } }
+  .feat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .feat.killer { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .feat .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  .feat h3 { font-size: 1.15rem; margin: 8px 0 8px; }
+  .feat p { color: var(--muted); font-size: 0.95rem; }
+
+  .who ul { list-style: none; margin-top: 14px; }
+  .who li { padding: 10px 0 10px 30px; position: relative; color: var(--muted); }
+  .who li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  .price { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 44px 30px; margin-top: 12px; }
+  .price .amount { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; }
+  .price .amount span { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+  .price .ea { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+
+  .signup { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .signup input[type="email"] {
+    flex: 1 1 260px; min-width: 220px; padding: 15px 16px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem;
+  }
+  .signup input[type="email"]:focus { outline: none; border-color: var(--accent); }
+  .signup button {
+    flex: 0 0 auto; background: var(--accent); color: #06231b; border: none; font-weight: 700;
+    padding: 15px 26px; border-radius: 11px; font-size: 1rem; cursor: pointer;
+  }
+  .signup button:hover { background: var(--accent-dark); }
+
+  .faq-item { padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item strong { display: block; margin-bottom: 4px; }
+  .faq-item p { color: var(--muted); font-size: 0.96rem; }
+
+  footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  footer .disc { max-width: 620px; margin: 0 auto 14px; font-size: 0.8rem; opacity: 0.8; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> PayoutGuard</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="badge">For private &amp; family foundations under $10M</span>
+    <h1>Never miss an <span class="hl">expenditure responsibility</span> deadline again.</h1>
+    <p class="sub">PayoutGuard tracks every §4945 ER report deadline and your §4942 5% payout status — so a missed grantee report never turns into an IRS penalty. Built for foundations that don't have a full-time compliance team.</p>
+    <a class="cta" href="#reserve">Reserve early access — $49/mo</a>
+    <a class="cta secondary" href="#how">See how it works</a>
+    <span class="cta-note">No card charged today. Lock in launch pricing.</span>
+  </div>
+
+  <section id="pain">
+    <div class="eyebrow">The risk you're carrying right now</div>
+    <h2>One forgotten report can trigger real tax exposure.</h2>
+    <p class="lead">If your foundation makes grants to non-501(c)(3) recipients — other foundations, LLCs, foreign orgs, fiscal sponsors — the IRS requires <em>expenditure responsibility</em>. Most small foundations track this in a spreadsheet, an inbox, or someone's memory.</p>
+    <div class="pain">
+      <div class="pain-row">
+        <div class="pain-icon">§</div>
+        <div><strong>§4945 — Expenditure Responsibility</strong><span>You must file a report on every ER grant <em>each year</em> any portion stays unexpended, attached to your 990-PF. Miss it, and the grant can be treated as a taxable expenditure — taxed on the foundation <em>and</em> potentially on managers who agreed to it.</span></div>
+      </div>
+      <div class="pain-row">
+        <div class="pain-icon">!</div>
+        <div><strong>§4942 — The 5% payout you can't forget</strong><span>Fall short of your minimum distribution and the undistributed amount is hit with a <strong>30% excise tax</strong> — escalating to 100% if not corrected within 90 days of IRS notice.</span></div>
+      </div>
+      <div class="pain-row">
+        <div class="pain-icon">⏱</div>
+        <div><strong>Deadlines that don't live in one place</strong><span>Grantee report due dates, your 990-PF filing date (15th day of the 5th month after fiscal year-end), and your payout window all run on different clocks. Nobody sends you a reminder.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="eyebrow">What PayoutGuard does</div>
+    <h2>A compliance calendar built specifically for the rules that bite.</h2>
+    <div class="features">
+      <div class="feat killer">
+        <span class="tag">★ Core feature</span>
+        <h3>ER report deadline ledger</h3>
+        <p>Log each expenditure-responsibility grant once. PayoutGuard tracks which grants remain unexpended, when each annual report is due, and surfaces them before your 990-PF filing date — so nothing falls through.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">§4942 tracking</span>
+        <h3>5% payout vs. 30% exposure</h3>
+        <p>See your minimum distributable amount against qualifying distributions in real time, with a clear countdown on your distribution window before excise-tax exposure kicks in.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Self-serve</span>
+        <h3>No CPA seat required</h3>
+        <p>Designed for foundations that don't keep a dedicated compliance team on retainer. Add your grants, see your deadlines, export a clean summary for whoever signs the return.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Audit trail</span>
+        <h3>Reports &amp; receipts in one place</h3>
+        <p>Record grantee report dates and diversion checks alongside each grant, so the documentation the IRS expects is assembled — not scattered across email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="who">
+    <div class="eyebrow">Who it's for</div>
+    <h2>Built for the long tail of philanthropy.</h2>
+    <ul>
+      <li>Private &amp; family foundations with under ~$10M in assets</li>
+      <li>Foundations without an in-house or dedicated outside compliance team</li>
+      <li>Family-office bookkeepers who handle a foundation among other entities</li>
+      <li>Anyone who makes ER grants and currently tracks deadlines by hand</li>
+    </ul>
+  </section>
+
+  <section id="reserve">
+    <div class="eyebrow">Reserve early access</div>
+    <h2>Lock in launch pricing.</h2>
+    <div class="price">
+      <div class="ea">EARLY ACCESS</div>
+      <div class="amount">$49<span>/month</span></div>
+      <p class="lead" style="margin: 10px auto 0;">Reserve your spot now. We'll onboard early-access foundations first and you keep this rate.</p>
+
+      <form class="signup" onsubmit="return false;">
+        <input type="email" placeholder="you@yourfoundation.org" aria-label="Email address" required>
+        <button type="submit">Notify me at launch</button>
+      </form>
+
+      <div style="margin-top: 22px;">
+        <a class="cta" href="STRIPE_LINK_PLACEHOLDER">Reserve my seat — $49/mo</a>
+        <span class="cta-note">Secure checkout. Cancel anytime before launch.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Questions</div>
+    <h2>Straight answers.</h2>
+    <div class="faq-item">
+      <strong>Does this replace my CPA?</strong>
+      <p>No. PayoutGuard makes sure the ER and payout deadlines never get missed between filings. It's the tracking layer your CPA assumes someone is already doing.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What if I only make a few grants a year?</strong>
+      <p>That's exactly the case where a single forgotten ER report does the most damage — because nobody's watching for it. PayoutGuard is built for low-volume, high-stakes grantmaking.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is my data secure?</strong>
+      <p>You enter only the grant metadata needed to track deadlines — not bank access. Full security details will be shared at onboarding.</p>
+    </div>
+    <div class="faq-item">
+      <strong>When does it launch?</strong>
+      <p>We're validating demand with early-access foundations first. Reserve a seat and you'll be onboarded ahead of general availability at the locked $49/mo rate.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="disc">PayoutGuard is a compliance-tracking tool and does not provide legal, tax, or accounting advice. Always confirm filings and deadlines with a qualified professional. References to IRC §4945 and §4942 are for general information only.</p>
+    <p>© 2026 PayoutGuard · Early access</p>
+  </div>
+</footer>
+
+</body>
+</html>
+
